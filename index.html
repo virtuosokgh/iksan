@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="익산날씨 실시간 조회 - 기상청 공식 데이터로 익산시의 현재 날씨, 시간별 예보, 일별 예보를 확인하세요">
+    <meta name="keywords" content="익산날씨, 익산 날씨, 익산시 날씨, 익산 기상청, 익산 날씨 예보, 익산 날씨 정보">
+    <meta name="author" content="익산 날씨">
+    <meta property="og:title" content="익산날씨 - 기상청 공식 날씨 정보">
+    <meta property="og:description" content="익산시의 실시간 날씨 정보와 예보를 확인하세요">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="익산날씨">
+    <title>익산날씨 - 기상청 공식 날씨 정보</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ 익산날씨</h1>
+            <p class="subtitle">기상청 공식 데이터</p>
+            <div class="api-key-section" id="apiKeySection" style="display: none;">
+                <input type="text" id="apiKeyInput" placeholder="공공데이터포털 API 키를 입력하세요" />
+                <button id="saveApiKey">저장</button>
+                <p class="api-key-hint">💡 공공데이터포털(data.go.kr)에서 "기상청_단기예보" 서비스를 신청하고 인증키를 발급받으세요</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- 현재 날씨 카드 -->
+            <section class="weather-card current-weather">
+                <div class="loading" id="currentLoading">날씨 정보를 불러오는 중...</div>
+                <div class="weather-content" id="currentWeather" style="display: none;">
+                    <div class="weather-main">
+                        <div class="temperature">
+                            <span class="temp-value" id="currentTemp">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="weather-icon" id="weatherIcon">☀️</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">체감온도</span>
+                            <span class="value" id="feelsLike">--°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">습도</span>
+                            <span class="value" id="humidity">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">강수확률</span>
+                            <span class="value" id="pop">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">풍속</span>
+                            <span class="value" id="windSpeed">--m/s</span>
+                        </div>
+                    </div>
+                    <div class="weather-description" id="weatherDesc">날씨 정보를 불러오는 중...</div>
+                </div>
+            </section>
+
+            <!-- 시간별 예보 -->
+            <section class="weather-card">
+                <h2>시간별 예보</h2>
+                <div class="loading" id="hourlyLoading">예보 정보를 불러오는 중...</div>
+                <div class="hourly-forecast" id="hourlyForecast" style="display: none;"></div>
+            </section>
+
+            <!-- 일별 예보 -->
+            <section class="weather-card">
+                <h2>일별 예보</h2>
+                <div class="loading" id="dailyLoading">예보 정보를 불러오는 중...</div>
+                <div class="daily-forecast" id="dailyForecast" style="display: none;"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>데이터 제공: 기상청 (공공데이터포털)</p>
+            <p class="update-time" id="updateTime"></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
